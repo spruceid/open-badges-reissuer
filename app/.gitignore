@@ -1,0 +1,6 @@
+node_modules/
+.svelte-kit/
+build/
+.yarn/
+.env*
+!.env.example

@@ -1,0 +1,31 @@
+[package]
+name = "open-badges-reissuer"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Verify an Open Badges 3.0 credential and reissue it as a W3C VCDM 2.0 credential signed by your own issuer key."
+repository = "https://github.com/spruceid/open-badges-reissuer"
+keywords = ["open-badges", "verifiable-credentials", "data-integrity"]
+# Not publishable while `ssi` is a git dependency (see below).
+publish = false
+
+[dependencies]
+# RDF canonicalization and proof-set fixes `ecdsa-rdfc-2019` + `ecdsa-sd-2023`
+# signing needs (spruceid/ssi#709), unreleased. Move to a crates.io version once
+# released.
+ssi = { git = "https://github.com/spruceid/ssi", rev = "d7593b9" }
+serde_json = "1.0"
+thiserror = "2.0"
+time = { version = "0.3", features = ["formatting"] }
+uuid = { version = "1.23", features = ["v4"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }
+
+[workspace]
+members = ["server"]
+
+# `oid4vci` depends on `ssi` from crates.io. Patch it to the revision above, or
+# the server compiles two `ssi` crates whose types do not unify.
+[patch.crates-io]
+ssi = { git = "https://github.com/spruceid/ssi", rev = "d7593b9" }

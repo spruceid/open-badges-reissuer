@@ -1,0 +1,27 @@
+# docker compose -f docker-compose.yaml -f docker-compose.dev.yaml up --watch
+#   The same stack, with the app on the Vite dev server. Edits under app/src and
+#   app/static reach the browser without a restart. A change to the
+#   dependencies or to the build config rebuilds the app image.
+services:
+  app:
+    # A separate tag: with the production tag, each build would replace the other's image, and
+    # Compose would keep the existing container because its configuration did not change.
+    image: open-badges-reissuer-app-dev
+    build:
+      target: dev
+    develop:
+      watch:
+        - action: sync
+          path: ./app/src
+          target: /srv/src
+        - action: sync
+          path: ./app/static
+          target: /srv/static
+        - action: rebuild
+          path: ./app/package.json
+        - action: rebuild
+          path: ./app/yarn.lock
+        - action: rebuild
+          path: ./app/vite.config.ts
+        - action: rebuild
+          path: ./app/svelte.config.js

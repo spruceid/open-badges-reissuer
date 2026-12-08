@@ -1,0 +1,38 @@
+# docker compose up
+#   The app on http://localhost:4000, the reissuer and a cloudflared quick
+#   tunnel. The reissuer reads the tunnel hostname and uses it as its public
+#   URL, so a phone wallet can reach it. The offer API on port 3001 stays on the
+#   compose network: only the app calls it.
+#
+# STORE_URL=redis://valkey:6379 docker compose --profile valkey up
+#   Adds Valkey. Offers then survive a restart of the reissuer.
+services:
+  app:
+    build: app
+    ports: ["4000:4000"]
+    environment:
+      REISSUER_URL: http://reissuer:3001
+    depends_on: [reissuer]
+
+  reissuer:
+    build: .
+    ports: ["3000:3000"]
+    environment:
+      TRUSTED_ISSUERS: ${TRUSTED_ISSUERS:-}
+      ISSUER_NAME: ${ISSUER_NAME:-}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      STORE_URL: ${STORE_URL:-}
+      RUST_LOG: ${RUST_LOG:-info}
+      TUNNEL_METRICS_URL: http://tunnel:2000
+    volumes: ["data:/data"]
+
+  tunnel:
+    image: cloudflare/cloudflared:2026.10.6
+    command: tunnel --no-autoupdate --metrics 0.0.0.0:2000 --url http://reissuer:3000
+
+  valkey:
+    image: valkey/valkey:8.1.11-alpine
+    profiles: [valkey]
+
+volumes:
+  data:

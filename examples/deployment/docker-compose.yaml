@@ -1,0 +1,59 @@
+# A single-host deployment example. Read docs/deployment.md first: this file
+# shows the pieces, not a complete production setup.
+#
+# cd examples/deployment
+# cp .env.example .env      # set VALKEY_PASSWORD; chmod 600 .env
+# # replace the example.org hostnames here and in nginx.conf
+# # put the certificates in ./certs/<hostname>/{fullchain,privkey}.pem
+# docker compose up -d
+#
+# Only nginx publishes ports. The reissuer, the app and Valkey are reachable
+# only on the Compose network, so the offer API on port 3001 stays private.
+
+x-hardened: &hardened
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+
+services:
+  reissuer:
+    <<: *hardened
+    build: ../..
+    environment:
+      PUBLIC_URL: https://issuer.example.org
+      TRUSTED_ISSUERS: did:web:badges.example.edu
+      ISSUER_NAME: Example University
+      STORE_URL: redis://:${VALKEY_PASSWORD:?}@valkey:6379
+    volumes: ["data:/data"]
+    mem_limit: 512m
+    depends_on: [valkey]
+
+  app:
+    <<: *hardened
+    build: ../../app
+    environment:
+      REISSUER_URL: http://reissuer:3001
+      ORIGIN: https://app.example.org
+    tmpfs: [/tmp]
+    mem_limit: 256m
+    depends_on: [reissuer]
+
+  valkey:
+    image: valkey/valkey:8.1.11-alpine
+    # No snapshots: codes and tokens live for minutes. The password shows in
+    # `docker inspect`; with a secret manager, use a Valkey ACL file instead.
+    command: ["valkey-server", "--requirepass", "${VALKEY_PASSWORD:?}", "--save", ""]
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.30.6-alpine
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on: [reissuer, app]
+    restart: unless-stopped
+
+volumes:
+  data:

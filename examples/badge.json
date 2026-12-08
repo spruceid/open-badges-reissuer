@@ -1,0 +1,43 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://purl.imsglobal.org/spec/ob/v3p0/context-3.0.3.json"
+  ],
+  "id": "urn:uuid:cccccccc-0000-0000-0000-000000000000",
+  "name": "Data Structures 101",
+  "type": [
+    "VerifiableCredential",
+    "OpenBadgeCredential"
+  ],
+  "credentialSubject": {
+    "achievement": {
+      "criteria": {
+        "narrative": "Passed all assignments."
+      },
+      "id": "urn:uuid:aaaaaaaa-0000-0000-0000-000000000000",
+      "name": "Data Structures 101",
+      "type": [
+        "Achievement"
+      ]
+    },
+    "type": [
+      "AchievementSubject"
+    ]
+  },
+  "issuer": {
+    "id": "did:key:zDnaeyjW1qcnZq5FeMcngs765xEu9Fk5b3jKQCT7KXV9uojds",
+    "name": "Original University",
+    "type": [
+      "Profile"
+    ]
+  },
+  "validFrom": "2025-06-01T00:00:00Z",
+  "proof": {
+    "type": "DataIntegrityProof",
+    "cryptosuite": "ecdsa-rdfc-2019",
+    "created": "2026-10-30T19:15:02.569Z",
+    "verificationMethod": "did:key:zDnaeyjW1qcnZq5FeMcngs765xEu9Fk5b3jKQCT7KXV9uojds#zDnaeyjW1qcnZq5FeMcngs765xEu9Fk5b3jKQCT7KXV9uojds",
+    "proofPurpose": "assertionMethod",
+    "proofValue": "z2fywpRLJPgAwY7tairkrdL3yVPmPRNXargRnH7dnHTBmn9ZfVmffkHktrDjTWNjeEdgGAoFwQLwJuDqCiNMfx5kw"
+  }
+}

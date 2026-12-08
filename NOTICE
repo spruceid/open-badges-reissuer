@@ -1,0 +1,30 @@
+open-badges-reissuer
+Copyright 2026 Spruce Systems, Inc.
+
+This product is licensed under the Apache License, Version 2.0, except for the
+files listed below.
+
+--------------------------------------------------------------------------------
+
+src/contexts/ob_v3p0_context_3_0_1.json
+src/contexts/ob_v3p0_context_3_0_2.json
+src/contexts/ob_v3p0_context_3_0_3.json
+
+These files are the Open Badges 3.0 JSON-LD context documents, copied without
+modification from https://purl.imsglobal.org/spec/ob/v3p0/. They are NOT
+licensed under the Apache License, Version 2.0.
+
+Open Badges Specification, Version 3.0
+© 2026 1EdTech® Consortium, Inc. All Rights Reserved.
+https://www.imsglobal.org/spec/ob/v3p0/
+
+Use of the specification is governed by the license with 1EdTech:
+https://www.1edtech.org/standards/specification-license
+
+--------------------------------------------------------------------------------
+
+app/src/lib/icons/*.svg
+
+These files are Material Symbols (Rounded, weight 500), copied without
+modification from https://github.com/google/material-design-icons. They are
+Copyright Google LLC and licensed under the Apache License, Version 2.0.
